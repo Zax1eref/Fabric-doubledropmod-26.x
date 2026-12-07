@@ -1,4 +1,4 @@
-# Double drop mod
+# Double Drop Mod
 
 ## Setup
 
