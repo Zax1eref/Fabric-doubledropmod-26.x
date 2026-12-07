@@ -17,13 +17,13 @@ public class DoubleDropCommands {
                         .then(Commands.literal("get")
                                 .executes(DoubleDropCommands::executeGet))
                         .then(Commands.literal("set")
-                                .then(Commands.argument("multiplier", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("multiplier", IntegerArgumentType.integer(1, DoubleDropConfig.MAX_MULTIPLIER))
                                         .executes(DoubleDropCommands::executeSet)))));
     }
 
     private static int executeGet(CommandContext<CommandSourceStack> context) {
         int current = DoubleDropConfig.INSTANCE.dropMultiplier;
-        context.getSource().sendSuccess(() -> Component.literal("Current drop multiple: x" + current), false);
+        context.getSource().sendSuccess(() -> Component.literal("Drop multiplier: x" + current + ". Sneak while dropping to use x1."), false);
         return 1;
     }
 
@@ -31,7 +31,7 @@ public class DoubleDropCommands {
         int value = IntegerArgumentType.getInteger(context, "multiplier");
         DoubleDropConfig.INSTANCE.dropMultiplier = value;
         DoubleDropConfig.save();
-        context.getSource().sendSuccess(() -> Component.literal("You set drop multipliers into" + value), true);
+        context.getSource().sendSuccess(() -> Component.literal("Set drop multiplier to x" + value), true);
         return 1;
     }
 }

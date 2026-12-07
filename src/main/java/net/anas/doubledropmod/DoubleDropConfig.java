@@ -12,6 +12,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class DoubleDropConfig {
+    // A full stack can produce at most this many item entities per throw.
+    public static final int MAX_MULTIPLIER = 64;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path CONFIG_PATH =
             FabricLoader.getInstance().getConfigDir().resolve("doubledropmod.json");
@@ -25,6 +27,7 @@ public class DoubleDropConfig {
             try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
                 DoubleDropConfig loaded = GSON.fromJson(reader, DoubleDropConfig.class);
                 if (loaded != null) {
+                    loaded.dropMultiplier = Math.clamp(loaded.dropMultiplier, 1, MAX_MULTIPLIER);
                     INSTANCE = loaded;
                 }
             } catch (IOException e) {

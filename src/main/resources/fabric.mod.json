@@ -3,7 +3,7 @@
 	"id": "double-drop-mod",
 	"version": "${version}",
 	"name": "Double drop mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Multiply manually dropped items into legal stack sizes. Sneak while dropping to throw the original quantity.",
 	"authors": [
 		"Me!"
 	],
